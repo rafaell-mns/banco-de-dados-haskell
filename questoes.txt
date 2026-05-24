@@ -1,0 +1,14 @@
+1 - Operações de consulta:
+- Uma função que informa os livros que uma determinada pessoa tomou emprestado.
+- Uma função que informa todas as pessoas que tomaram emprestado um determinado livro.  
+- Uma função que informa se um determinado livro está ou não emprestado.  
+- Uma função que informa a quantidade de livros que uma determinada pessoa tomou emprestado.  
+
+2 - Operações de atualização:  
+- Uma função que atualiza a base de dados, quando um livro é emprestado a alguém.  
+- Uma função que atualiza a base de dados quando um livro é devolvido.
+
+3 - Modifique a base de dados da Biblioteca anterior e as funções de acesso, de forma que:
+- Exista um número máximo de livros que uma pessoa possa tomar emprestado
+- Exista uma lista de palavras-chave associadas a cada livro, de forma que cada livro possa ser encontrado através das palavras-chave a ele associadas
+- Existam datas associadas aos empréstimos, para poder detectar os livros com datas de empréstimos vencidas.
