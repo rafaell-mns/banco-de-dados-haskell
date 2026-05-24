@@ -10,9 +10,13 @@
 
 2 - Operações de atualização:  
 - Uma função que atualiza a base de dados, quando um livro é emprestado a alguém.
+    tomaEmprestado
 - Uma função que atualiza a base de dados quando um livro é devolvido.
+    devolveLivro
 
 3 - Modifique a base de dados da Biblioteca anterior e as funções de acesso, de forma que:
 - Exista um número máximo de livros que uma pessoa possa tomar emprestado
+
 - Exista uma lista de palavras-chave associadas a cada livro, de forma que cada livro possa ser encontrado através das palavras-chave a ele associadas
+
 - Existam datas associadas aos empréstimos, para poder detectar os livros com datas de empréstimos vencidas.

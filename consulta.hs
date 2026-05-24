@@ -1,12 +1,18 @@
-import System.Win32 (pROCESS_VM_OPERATION)
 -- tipos livro
 type Pessoa = String 
 type Livro = String 
 type BancodeDados = [(Pessoa, Livro)]
 
+limiteMaximo :: Int
+limiteMaximo = 3
+
 -- lista com tuplas
 dados :: [(String, String)]
-dados = [("Paulo","A MenteNova do Rei"), ("Ana","OSegredodeLuiza"), ("Paulo","OPequenoPrincipe"), ("Mauro","OCapital"), ("Francisco","OAutodaCompadecida")]
+dados = [("Paulo","A MenteNova do Rei"), 
+        ("Ana","OSegredodeLuiza"), 
+        ("Paulo","OPequenoPrincipe"), 
+        ("Mauro","OCapital"), 
+        ("Francisco","OAutodaCompadecida")]
 
 -- funções consulta livro
 
@@ -21,7 +27,9 @@ livrosEmprestados ((inquilino, titulo): resto) fulano
 -- novoBanco = tomaEmprestado dados "Carlos" "DomCasmurro"
 -- livrosEmprestados novoBanco "Carlos"
 tomaEmprestado :: BancodeDados -> Pessoa -> Livro -> BancodeDados
-tomaEmprestado dBase pessoa titulo = (pessoa, titulo) : dBase
+tomaEmprestado dBase pessoa titulo
+    | qtdLivros dBase pessoa >= limiteMaximo = error "Limite de livros atingido para esta pessoa!"
+    | otherwise = (pessoa, titulo) : dBase
 
 -- devolveLivro dados "Paulo" "OPequenoPrincipe"
 -- devolveLivro dados "Carlos" "DomCasmurro"
@@ -46,3 +54,4 @@ qtdLivros [] _ = 0
 qtdLivros ((inquilino, titulo) : resto) pessoa
     | inquilino == pessoa = qtdLivros resto pessoa + 1
     | otherwise = qtdLivros resto pessoa
+
