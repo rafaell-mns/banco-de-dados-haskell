@@ -1,3 +1,4 @@
+import System.Win32 (pROCESS_VM_OPERATION)
 -- tipos livro
 type Pessoa = String 
 type Livro = String 
@@ -17,7 +18,6 @@ livrosEmprestados ((inquilino, titulo): resto) fulano
     | inquilino == fulano = titulo : livrosEmprestados resto fulano
     | otherwise = livrosEmprestados resto fulano
 
--- tomaEmprestado dados "Carlos" "DomCasmurro"
 -- novoBanco = tomaEmprestado dados "Carlos" "DomCasmurro"
 -- livrosEmprestados novoBanco "Carlos"
 tomaEmprestado :: BancodeDados -> Pessoa -> Livro -> BancodeDados
@@ -31,4 +31,18 @@ devolveLivro ((p, t): r) f l
     | otherwise = (p,t) : devolveLivro r f l
 devolveLivro [ ] ful tit = error "Nao ha livro emprestado"
 
--- FUNCOES IMPLEMENTADAS
+-- Uma função que informa todas as pessoas que tomaram emprestado um determinado livro.  
+consultaLivro [ ] _ = [ ]
+consultaLivro ((inquilino, titulo) : resto) livro
+    | titulo == livro = inquilino : consultaLivro resto livro
+    | otherwise = consultaLivro resto livro
+
+estaEmprestado [] _ = False
+estaEmprestado ((inquilino, titulo) : resto) livro
+    | titulo == livro = True
+    | otherwise = estaEmprestado resto livro
+
+qtdLivros [] _ = 0
+qtdLivros ((inquilino, titulo) : resto) pessoa
+    | inquilino == pessoa = qtdLivros resto pessoa + 1
+    | otherwise = qtdLivros resto pessoa
