@@ -3,8 +3,13 @@ type Pessoa = String
 type Livro = String 
 type BancodeDados = [(Pessoa, Livro)]
 
+-- limite de emprestimos
 limiteMaximo :: Int
 limiteMaximo = 3
+
+-- palavras-chave (outra estrutura anexada a Livro)
+type PalavraChave = String
+type Catalogo = [(Livro, [PalavraChave])]
 
 -- lista com tuplas
 dados :: [(String, String)]
@@ -13,6 +18,15 @@ dados = [("Paulo","A MenteNova do Rei"),
         ("Paulo","OPequenoPrincipe"), 
         ("Mauro","OCapital"), 
         ("Francisco","OAutodaCompadecida")]
+
+-- palavras-chave pra cada livro
+catalogo :: Catalogo
+catalogo = [
+    ("A MenteNova do Rei", ["ciencia", "fisica", "mente"]),
+    ("OSegredodeLuiza", ["empreendedorismo", "negocios"]),
+    ("OAutodaCompadecida", ["teatro", "comedia", "nordeste", "religiao"]),
+    ("Biblia", ["religiao"])
+    ]
 
 -- funções consulta livro
 
@@ -55,3 +69,7 @@ qtdLivros ((inquilino, titulo) : resto) pessoa
     | inquilino == pessoa = qtdLivros resto pessoa + 1
     | otherwise = qtdLivros resto pessoa
 
+buscaPorPalavra [] _ = []
+buscaPorPalavra ((titulo, palavras) : resto) palavraBuscada
+    | elem palavraBuscada palavras = titulo : buscaPorPalavra resto palavraBuscada
+    | otherwise = buscaPorPalavra resto palavraBuscada
